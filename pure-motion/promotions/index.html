@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta name="robots" content="noindex">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/pure-motion/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/pure-motion/images/apple-touch-icon.png">
+    <title>PureMotion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="/pure-motion/build/assets/app-DEsidEah.css" /><link rel="modulepreload" as="script" href="/pure-motion/build/assets/app-CdXdmHTl.js" /><link rel="stylesheet" href="/pure-motion/build/assets/app-DEsidEah.css" /><script type="module" src="/pure-motion/build/assets/app-CdXdmHTl.js"></script></head>
+<body class="flex min-h-screen flex-col bg-white font-sans text-slate-800 antialiased"><div id="pm-demo-bar" style="position:sticky;top:0;z-index:9999;background:#f48028;color:#001028;font:600 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px">Live preview of Pure Motion by Lance Agua — booking, logins and messages are turned off here.</div>
+
+    <div id="offline-banner" class="hidden bg-red-600 px-4 py-2 text-center text-sm text-white">
+        <svg class="mr-1 inline size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m3 3 8.735 8.735m0 0a.374.374 0 1 1 .53.53m-.53-.53.53.53m0 0L21 21M14.652 9.348a3.75 3.75 0 0 1 0 5.304m2.121-7.425a6.75 6.75 0 0 1 0 9.546m2.121-11.667c3.808 3.807 3.808 9.98 0 13.788m-9.546-4.242a3.733 3.733 0 0 1-1.06-2.122m-1.061 4.243a6.75 6.75 0 0 1-1.625-6.929m-.496 9.05c-3.068-3.067-3.664-7.67-1.79-11.334M12 12h.008v.008H12V12Z"/>
+</svg>        You appear to be offline. Some actions may not work until you reconnect.
+    </div>
+
+    <header data-header class="sticky top-0 z-40 border-b border-white/10 bg-navy-950 text-white transition-shadow duration-200">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-3 py-1.5 sm:px-4 sm:py-3">
+            <a href="/pure-motion/" class="flex items-center gap-2 sm:gap-3" aria-label="Pure Motion Basketball home">
+                <img src="/pure-motion/images/logo-mark.png" alt="" class="h-7 w-auto border-0 outline-none sm:h-10">
+                <span class="leading-none">
+                    <span class="block whitespace-nowrap font-display text-xl font-extrabold uppercase tracking-wide text-white sm:text-2xl">Pure <span class="text-accent-500">Motion</span></span>
+                    <span class="block text-[7px] font-semibold uppercase tracking-[0.28em] text-slate-300 sm:text-[10px] sm:tracking-[0.35em]">Basketball</span>
+                </span>
+            </a>
+
+                        <nav aria-label="Main" class="hidden items-center gap-6 lg:flex xl:gap-8">
+                <a href="/pure-motion/#programs" class="relative py-2 text-sm font-semibold text-slate-300 transition hover:text-white after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent-500 after:transition hover:after:scale-x-100">Programs</a>
+                <a href="/pure-motion/schedule/" class="relative py-2 text-sm font-semibold text-slate-300 transition hover:text-white after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent-500 after:transition hover:after:scale-x-100 ">Schedule</a>
+                <a href="/pure-motion/coaches/" class="relative py-2 text-sm font-semibold text-slate-300 transition hover:text-white after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent-500 after:transition hover:after:scale-x-100 ">Coaches</a>
+                <a href="/pure-motion/#contact" class="relative py-2 text-sm font-semibold text-slate-300 transition hover:text-white after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent-500 after:transition hover:after:scale-x-100">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+    <a href="#" data-demo-off title="Log in" aria-label="Log in" class="hidden items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:text-white lg:inline-flex">
+        <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75"/>
+</svg>        <span class="hidden sm:inline">Log in</span>
+    </a>
+                <a href="/pure-motion/book/" class="btn-primary whitespace-nowrap !px-3 !py-2 sm:!px-4" aria-label="Book a session">
+                    <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z"/>
+</svg>                    <span class="hidden sm:inline">Book a session</span>
+                </a>
+                <button id="menu-btn" type="button" class="rounded-lg p-2 hover:bg-white/10" aria-label="Open menu" aria-expanded="false">
+                    <svg class="size-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+</svg>                </button>
+            </div>
+        </div>
+        <div id="menu-backdrop" class="fixed inset-0 z-40 hidden bg-black/50"></div>
+        <nav id="mobile-menu" aria-label="Mobile menu" class="hidden fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col overflow-y-auto bg-navy-950 px-4 pb-5 pt-4 shadow-2xl animate-[menu-in_.2s_ease-out]">
+            
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <span class="flex items-center gap-2">
+                    <img src="/pure-motion/images/logo-mark.png" alt="" class="h-7 w-auto">
+                    <span class="text-sm font-semibold uppercase tracking-[0.2em] text-slate-300">Menu</span>
+                </span>
+                <button type="button" id="menu-close" class="rounded-md p-2 text-slate-400 hover:bg-white/5 hover:text-white" aria-label="Close menu"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+</svg></button>
+            </div>
+
+                            <a href="#" data-demo-off class="flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] font-medium text-slate-200 transition hover:bg-white/5 hover:text-white mt-3"><svg class="size-5 shrink-0 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75"/>
+</svg> Log in</a>
+            
+            <a href="/pure-motion/book/" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] font-medium text-slate-200 transition hover:bg-white/5 hover:text-white mt-1 !text-accent-500 hover:!text-accent-400"><svg class="size-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z"/>
+</svg> Book a session</a>
+
+            <p class="px-3 pb-1 pt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Explore</p>
+            <a href="/pure-motion/#programs" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] font-medium text-slate-200 transition hover:bg-white/5 hover:text-white"><svg class="size-5 shrink-0 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/>
+</svg> Programs</a>
+            <a href="/pure-motion/schedule/" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] font-medium text-slate-200 transition hover:bg-white/5 hover:text-white "><svg class="size-5 shrink-0 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/>
+</svg> Schedule</a>
+            <a href="/pure-motion/coaches/" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] font-medium text-slate-200 transition hover:bg-white/5 hover:text-white "><svg class="size-5 shrink-0 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/>
+</svg> Coaches</a>
+            <a href="/pure-motion/results/" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] font-medium text-slate-200 transition hover:bg-white/5 hover:text-white "><svg class="size-5 shrink-0 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 0 1 3 3h-15a3 3 0 0 1 3-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 0 1-.982-3.172M9.497 14.25a7.454 7.454 0 0 0 .981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 0 0 7.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 0 0 2.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 0 1 2.916.52 6.003 6.003 0 0 1-5.395 4.972m0 0a6.726 6.726 0 0 1-2.749 1.35m0 0a6.772 6.772 0 0 1-3.044 0"/>
+</svg> Results</a>
+                            <a href="/pure-motion/training/" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] font-medium text-slate-200 transition hover:bg-white/5 hover:text-white "><svg class="size-5 shrink-0 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+  <path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 0 1 0 .656l-5.603 3.113a.375.375 0 0 1-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112Z"/>
+</svg> Online training</a>
+                        <a href="/pure-motion/reviews/" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] font-medium text-slate-200 transition hover:bg-white/5 hover:text-white "><svg class="size-5 shrink-0 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"/>
+</svg> Reviews</a>
+            <a href="/pure-motion/#contact" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] font-medium text-slate-200 transition hover:bg-white/5 hover:text-white"><svg class="size-5 shrink-0 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/>
+</svg> Contact</a>
+
+                    </nav>
+    </header>
+            <div id="page-back-wrap" class="mx-auto w-full max-w-6xl px-4 pt-4">
+            <a id="page-back" href="/pure-motion/" class="inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-navy-800 transition hover:text-accent-600"><svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
+</svg> Back</a>
+        </div>
+        <script>
+        (function () {
+            var a = document.getElementById('page-back'), w = document.getElementById('page-back-wrap');
+            a.addEventListener('click', function (e) {
+                try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (_) {}
+            });
+            document.addEventListener('DOMContentLoaded', function () {
+                var sec = [].slice.call(document.querySelectorAll('section')).find(function (x) { return !x.closest('header, footer, nav'); });
+                if (sec) { a.classList.add('mb-3'); sec.insertBefore(a, sec.firstChild); w.remove(); }
+            });
+        })();
+        </script>
+        <script>
+    (function () {
+        var m = document.getElementById('mobile-menu'), b = document.getElementById('menu-backdrop'),
+            btn = document.getElementById('menu-btn'), x = document.getElementById('menu-close');
+        if (!m || !btn || !b) return;
+        function sync() { var open = !m.classList.contains('hidden'); b.classList.toggle('hidden', !open); document.documentElement.style.overflow = open ? 'hidden' : ''; }
+        new MutationObserver(sync).observe(m, { attributes: true, attributeFilter: ['class'] });
+        function close() { if (!m.classList.contains('hidden')) btn.click(); }
+        b.addEventListener('click', close);
+        x.addEventListener('click', close);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+        m.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    })();
+    </script>
+    <script>
+        (function () {
+            var h = document.querySelector('[data-header]');
+            function f() { h.classList.toggle('shadow-lg', scrollY > 8); h.classList.toggle('shadow-black/30', scrollY > 8); }
+            addEventListener('scroll', f, { passive: true }); f();
+        })();
+    </script>
+
+    
+    <main class="flex-1">
+                        <section class="mx-auto w-full max-w-5xl px-4 py-8 sm:py-12">
+
+    <h1 class="mt-5 font-display text-3xl font-bold uppercase text-navy-800 sm:text-4xl">Promotions</h1>
+    <p class="mt-1 text-sm text-slate-600">Current offers and announcements from Pure Motion.</p>
+
+            <div class="mt-6 flex flex-col items-center rounded-2xl bg-slate-50 px-6 py-14 text-center">
+            <svg class="size-10 text-slate-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 1 1 0-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 0 1-1.44-4.282m3.102.069a18.03 18.03 0 0 1-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 0 1 8.835 2.535M10.34 6.66a23.847 23.847 0 0 0 8.835-2.535m0 0A23.74 23.74 0 0 0 18.795 3m.38 1.125a23.91 23.91 0 0 1 1.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 0 0 1.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 0 1 0 3.46"/>
+</svg>            <p class="mt-3 font-semibold text-navy-900">No promotions right now</p>
+            <p class="mt-1 text-sm text-slate-500">Check back soon, or request a session in the meantime.</p>
+            <a href="/pure-motion/book/" class="btn-primary mt-5"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z"/>
+</svg> Request a session</a>
+        </div>
+    </section>
+        </main>
+
+        <footer data-footer-v2 class="bg-navy-950 text-slate-300">
+                <div class="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12 lg:py-14">
+            <div>
+                <a href="/pure-motion/" aria-label="Pure Motion home"><img src="/pure-motion/images/logo.png" alt="Pure Motion Basketball" class="h-16 w-auto"></a>
+                <p class="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">Basketball training and programs. Send a request, and your coach confirms the time by email.</p>
+            </div>
+
+            <nav aria-label="Footer">
+                <h2 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">Explore</h2>
+                <ul class="mt-4 space-y-2.5 text-sm">
+                    <li><a href="/pure-motion/#programs" class="hover:text-white">Programs</a></li>
+                    <li><a href="/pure-motion/schedule/" class="hover:text-white">Schedule</a></li>
+                    <li><a href="/pure-motion/coaches/" class="hover:text-white">Coaches</a></li>
+                    <li><a href="/pure-motion/results/" class="hover:text-white">Results</a></li>
+                    <li><a href="/pure-motion/training/" class="hover:text-white">Online training</a></li>
+                    <li><a href="/pure-motion/reviews/" class="hover:text-white">Reviews</a></li>
+                    <li><a href="/pure-motion/faq/" class="hover:text-white">FAQ</a></li>
+                    <li><a href="/pure-motion/#contact" class="hover:text-white">Contact</a></li>
+                    <li><a href="/pure-motion/book/" class="font-semibold text-accent-400 hover:text-accent-300">Request a session</a>
+</li>
+                </ul>
+            </nav>
+
+            <div>
+                <h2 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">Get in touch</h2>
+                <ul class="mt-4 space-y-3 text-sm">
+                                                                                <li class="text-slate-500">Contact details coming soon.</li>                </ul>
+            </div>
+        </div>
+
+        <div class="border-t border-white/10">
+            <div class="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+                <p>&copy; 2026 Pure Motion. All rights reserved. <span class="mx-1 opacity-40">·</span><a href="/pure-motion/privacy/" class="hover:text-white">Privacy</a> <span class="mx-1 opacity-40">·</span><a href="/pure-motion/terms/" class="hover:text-white">Terms</a> <span class="mx-1 opacity-40">·</span><a href="/pure-motion/faq/" class="hover:text-white">FAQ</a></p>
+                <a href="#" data-demo-off class="inline-flex items-center gap-1.5 hover:text-white"><svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15M12 9l3 3m0 0-3 3m3-3H2.25"/>
+</svg> Log in</a>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        const btn = document.getElementById('menu-btn');
+        btn?.addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            const open = menu.classList.toggle('hidden') === false;
+            btn.setAttribute('aria-expanded', open);
+        });
+        const banner = document.getElementById('offline-banner');
+        const sync = () => banner.classList.toggle('hidden', navigator.onLine);
+        window.addEventListener('online', sync);
+        window.addEventListener('offline', sync);
+        sync();
+    </script>
+<script>
+document.querySelectorAll('[data-toast]').forEach(function (t) {
+    var x = document.createElement('button');
+    x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.title = 'Close';
+    x.className = 'ml-auto shrink-0 self-start text-xl leading-none opacity-60 hover:opacity-100';
+    x.innerHTML = '&times;';
+    x.onclick = function () { t.remove(); };
+    t.appendChild(x);
+    if (t.className.indexOf('green') > -1) setTimeout(function () { t.remove(); }, 6000);
+});
+</script>
+<script>
+/* data-schedule-swap */
+(function () {
+    document.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var a = e.target.closest('a[data-keep-scroll]');
+        var box = a && a.closest('[data-schedule]');
+        if (!box) return;
+        e.preventDefault();
+        var idx = [].indexOf.call(document.querySelectorAll('[data-schedule]'), box);
+        box.style.opacity = '0.5'; box.style.pointerEvents = 'none';
+        fetch(a.href, { headers: { 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+            .then(function (html) {
+                var doc = new DOMParser().parseFromString(html, 'text/html');
+                var fresh = doc.querySelectorAll('[data-schedule]')[idx];
+                if (!fresh) throw new Error('missing');
+                box.replaceWith(fresh);
+                history.replaceState(null, '', a.href);
+            })
+            .catch(function () { location.href = a.href; });
+    });
+})();
+</script>
+<script>
+(function () {
+    var K = 'pm-scroll';
+    function put() { try { sessionStorage.setItem(K, JSON.stringify({ p: location.pathname, y: window.scrollY })); } catch (e) {} }
+    function samePage(href) {
+        try { var u = new URL(href, location.href); return (u.origin === location.origin && u.pathname === location.pathname && !u.hash) ? u : null; } catch (e) { return null; }
+    }
+    document.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var a = e.target.closest('a[href]');
+        if (!a || (a.target && a.target !== '_self')) return;
+        var u = samePage(a.href);
+        if (u && (a.hasAttribute('data-keep-scroll') || u.searchParams.has('month') || u.searchParams.has('page'))) put();
+    });
+    document.addEventListener('submit', function (e) {
+        var f = e.target;
+        if (f && f.hasAttribute && f.hasAttribute('data-keep-scroll')) put();
+    });
+    function restore() {
+        try {
+            var raw = sessionStorage.getItem(K); if (!raw) return;
+            var d = JSON.parse(raw);
+            if (d && d.p === location.pathname) window.scrollTo(0, d.y);
+        } catch (e) {}
+    }
+    restore();
+    addEventListener('load', function () { restore(); try { sessionStorage.removeItem(K); } catch (e) {} });
+})();
+</script>
+<button type="button" id="to-top" data-totop-v2 aria-label="Back to top" title="Back to top" tabindex="-1" class="pointer-events-none fixed bottom-4 right-4 z-50 flex size-12 translate-y-3 items-center justify-center rounded-full bg-accent-500 text-navy-950 opacity-0 shadow-xl ring-2 ring-white/30 transition duration-200 hover:bg-accent-400 focus-visible:ring-4 focus-visible:ring-accent-300 sm:bottom-6 sm:right-6">
+    <svg class="size-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18"/>
+</svg></button>
+<script>
+(function () {
+    var b = document.getElementById('to-top'), on = false, nearEnd = false, footerOn = false;
+    function set(v) {
+        if (v === on) return;
+        on = v;
+        b.classList.toggle('opacity-0', !v);
+        b.classList.toggle('translate-y-3', !v);
+        b.classList.toggle('pointer-events-none', !v);
+        b.tabIndex = v ? 0 : -1;
+    }
+    function check() {
+        var el = document.documentElement;
+        nearEnd = el.scrollHeight > innerHeight + 200 && (innerHeight + scrollY >= el.scrollHeight - 400);
+        set(nearEnd || footerOn);
+    }
+    var f = document.querySelector('footer');
+    if (f && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (en) { footerOn = en[0].isIntersecting; set(nearEnd || footerOn); }).observe(f);
+    }
+    b.addEventListener('click', function () {
+        var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    });
+    addEventListener('scroll', check, { passive: true });
+    addEventListener('resize', check);
+    addEventListener('load', check);
+    check();
+})();
+</script>
+<dialog id="login-modal" aria-label="Log in" class="m-auto w-[calc(100%-1.5rem)] max-w-[21rem] overflow-visible bg-transparent p-0 backdrop:bg-navy-950/70 md:max-w-3xl">
+    <div class="relative max-h-[92dvh] overflow-y-auto rounded-lg md:rounded-3xl">
+        <button type="button" data-login-close aria-label="Close" title="Close" class="absolute right-4 top-4 z-20 rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-navy-800"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+</svg></button>
+        <div class="flex w-full flex-col overflow-hidden bg-gradient-to-b from-rose-100 via-amber-50 to-white mx-auto max-w-[21rem] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-lg md:max-w-none md:max-h-none md:overflow-hidden md:grid md:grid-cols-2 md:rounded-3xl md:bg-white md:bg-none md:shadow-2xl md:ring-1 md:ring-black/5">
+
+    
+    <div class="relative hidden flex-col justify-between overflow-hidden bg-navy-950 p-10 text-white md:flex">
+        <svg class="pointer-events-none absolute -bottom-24 -right-24 size-80 text-white/[0.06]" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="100" cy="100" r="96"/></svg>
+        <div class="relative flex items-center gap-2.5">
+            <img src="/pure-motion/images/logo-mark.png" alt="" class="h-9 w-auto">
+            <span class="font-display text-lg font-bold uppercase tracking-widest">Pure <span class="text-accent-500">Motion</span></span>
+        </div>
+        <div class="relative">
+            <span class="mb-5 block h-0.5 w-10 bg-accent-500"></span>
+            <h2 class="font-display text-4xl font-bold uppercase leading-[1.05]">Your sessions,<br>in one place.</h2>
+            <p class="mt-3 max-w-[16rem] text-sm leading-relaxed text-slate-400">Requests, schedules and your coach, together.</p>
+        </div>
+    </div>
+
+    <div class="flex min-w-0 flex-1 flex-col md:justify-center">
+
+        
+        <div class="px-5 pt-5 md:hidden">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent-600">Pure Motion</p>
+            <h1 class="mt-1 font-display text-3xl font-bold uppercase leading-none text-navy-800">Welcome back!</h1>
+        </div>
+        <div class="relative mt-1 flex h-20 shrink-0 items-start justify-center md:hidden" aria-hidden="true">
+            <div class="absolute top-2 size-20 rounded-full bg-accent-500/50 blur-2xl"></div>
+            <svg class="relative size-20" viewBox="0 0 128 128" fill="none">
+                <circle cx="64" cy="64" r="62" fill="#f58220"/>
+                <g stroke="#0b1b3a" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"><path d="M2 64h124M64 2v124"/><path d="M22 22c26 22 26 62 0 84M106 22c-26 22-26 62 0 84"/></g>
+            </svg>
+        </div>
+
+        
+        <div class="relative z-10 -mt-6 flex flex-1 flex-col rounded-t-lg bg-white/85 px-5 pb-5 pt-5 shadow-[0_-12px_32px_rgba(11,27,58,0.08)] backdrop-blur-md sm:px-8 md:mt-0 md:flex-none md:rounded-none md:bg-transparent md:p-10 md:shadow-none md:backdrop-blur-none lg:px-14">
+            <h2 class="font-display text-xl font-bold uppercase text-navy-800 md:hidden">Log in</h2>
+            <h1 class="hidden font-display text-4xl font-bold uppercase leading-none text-navy-800 md:block">Welcome back</h1>
+            <p class="mt-2 hidden text-sm text-slate-500 md:block">Sign in to continue.</p>
+
+            
+            <form method="POST" action="#demo-off" id="lm-form" class="mt-3 space-y-3 md:mt-7 md:space-y-5">
+                <input type="hidden" name="_token" value="" autocomplete="off"> <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
+    <label>Leave this empty <input type="text" name="website" value="" tabindex="-1" autocomplete="off"></label>
+</div>
+<input type="hidden" name="_hp_t" value="eyJpdiI6Ik9XbnVCcGVjem5VbHB2RnJCb1lVMnc9PSIsInZhbHVlIjoieE5TeHEzV242bkl5RE16SnBKcEt4dz09IiwibWFjIjoiNGU2MWZhM2FiN2U2NGE0ZmU1N2YwNDE3ZjRhMDQ5NDdkN2IyMmYyZjIyZGRkYmY4NGMxZWNjMzU1NjM5YWU3MyIsInRhZyI6IiJ9">
+                <div>
+                    <label for="lm-email" class="pl-1 text-xs font-medium text-slate-500 md:pl-0 md:uppercase md:tracking-wider">Email</label>
+                    <input id="lm-email" name="email" type="email" value="" required  autocomplete="username" inputmode="email" placeholder="you@email.com" class="input mt-1 !rounded-md !border-slate-300 !bg-white !py-2.5 !text-base md:!rounded-xl md:!border-transparent md:!bg-slate-100 md:focus:!bg-white ">
+                </div>
+                <div>
+                    <label for="lm-pw" class="pl-1 text-xs font-medium text-slate-500 md:pl-0 md:uppercase md:tracking-wider">Password</label>
+                    <div class="relative">
+                        <input id="lm-pw" name="password" type="password" required autocomplete="current-password" class="input mt-1 !rounded-md !border-slate-300 !bg-white !py-2.5 !text-base md:!rounded-xl md:!border-transparent md:!bg-slate-100 md:focus:!bg-white !pr-12 ">
+                        <button type="button" id="lm-eye" aria-label="Show password" title="Show password" class="absolute bottom-0.5 right-1.5 rounded-full p-2 text-slate-400 hover:text-navy-800">
+                            <svg data-on="1" class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"/>
+  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+</svg><svg data-off="1" class="hidden size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88"/>
+</svg>                        </button>
+                    </div>
+                </div>
+                <label class="flex items-center gap-2 pl-1 text-sm text-slate-500 md:pl-0"><input type="checkbox" name="remember" class="size-4 rounded border-slate-300"> Keep me signed in</label>
+                <button id="lm-btn" class="flex w-full items-center justify-center gap-2 rounded-md bg-navy-950 px-6 py-3 text-base font-semibold text-white transition hover:bg-navy-800 disabled:opacity-60 md:rounded-xl md:bg-accent-500 md:py-3 md:text-navy-950 md:hover:bg-accent-400">Log in</button>
+            </form>
+
+            <p class="mt-auto pt-4 text-center text-sm text-slate-500 md:mt-6 md:pt-0 md:text-left md:text-xs md:text-slate-400"><span class="md:hidden">No account yet? <span class="font-semibold text-navy-800">Ask your coach.</span></span><span class="hidden md:inline">Accounts are created by your coach.</span></p>
+                    </div>
+    </div>
+</div>
+<script>
+(function () {
+    var p = 'lm', pw = document.getElementById(p + '-pw'), t = document.getElementById(p + '-eye'), f = document.getElementById(p + '-form'), b = document.getElementById(p + '-btn');
+    t.addEventListener('click', function () {
+        var s = pw.type === 'password'; pw.type = s ? 'text' : 'password';
+        this.setAttribute('aria-label', s ? 'Hide password' : 'Show password');
+        this.querySelector('[data-on]').classList.toggle('hidden', s); this.querySelector('[data-off]').classList.toggle('hidden', !s);
+    });
+    f.addEventListener('submit', function () { b.disabled = true; });
+    addEventListener('pageshow', function (e) { if (e.persisted) b.disabled = false; });
+})();
+</script>
+    </div>
+</dialog>
+<script>
+(function () {
+    var d = document.getElementById('login-modal'); if (!d || !d.showModal) return;
+    function open() { if (!d.open) d.showModal(); var e = document.getElementById('lm-email'); if (e) e.focus(); }
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href]');
+        if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        try { var u = new URL(a.href, location.href); if (u.origin === location.origin && u.pathname === '/login') { e.preventDefault(); open(); } } catch (x) {}
+    });
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    d.querySelector('[data-login-close]').addEventListener('click', function () { d.close(); });
+    })();
+</script>
+
+<div id="toasts" class="pointer-events-none fixed inset-x-0 bottom-4 z-[60] flex flex-col items-center gap-2 px-4 sm:inset-x-auto sm:right-4 sm:items-end"></div>
+
+<div id="confirm-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+    <div class="w-full max-w-xs rounded-md bg-white p-4 shadow-xl animate-[pop-in_.15s_ease-out]">
+        <div class="flex items-start gap-3">
+            <span id="cm-icon" class="flex size-8 shrink-0 items-center justify-center rounded"><svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/>
+</svg></span>
+            <div class="min-w-0">
+                <h2 id="cm-title" class="text-sm font-semibold text-navy-950">Are you sure?</h2>
+                <p id="cm-text" class="mt-0.5 text-[13px] text-slate-600"></p>
+            </div>
+        </div>
+        <div class="mt-4 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            <button type="button" id="cm-cancel" class="rounded px-3 py-2 text-[13px] font-semibold text-navy-800 hover:bg-slate-100">Cancel</button>
+            <button type="button" id="cm-ok" class="rounded px-3 py-2 text-[13px] font-semibold text-white">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var box = document.getElementById('toasts');
+    window.toast = function (msg, type) {
+        type = type || 'success';
+        var col = { success: 'bg-green-600', error: 'bg-red-600', info: 'bg-navy-800' }[type] || 'bg-navy-800';
+        var t = document.createElement('div');
+        t.className = 'pointer-events-auto flex w-full max-w-xs items-center gap-2.5 rounded-md bg-white px-3 py-2.5 text-[13px] text-slate-800 shadow-lg animate-[toast-in_.2s_ease-out]';
+        t.setAttribute('role', type === 'error' ? 'alert' : 'status');
+        t.innerHTML = '<span class="flex size-5 shrink-0 items-center justify-center rounded text-[11px] font-bold text-white ' + col + '"></span><p class="min-w-0 flex-1"></p><button type="button" class="-m-1 rounded p-1 text-slate-400 hover:text-slate-700" aria-label="Close">&#10005;</button>';
+        t.children[0].textContent = { success: '\u2713', error: '!', info: 'i' }[type] || 'i';
+        t.children[1].textContent = msg;
+        function rm() { t.style.transition = 'opacity .2s'; t.style.opacity = '0'; setTimeout(function () { t.remove(); }, 200); }
+        t.children[2].onclick = rm;
+        box.appendChild(t);
+        setTimeout(rm, type === 'error' ? 7000 : 4500);
+    };
+
+    var m = document.getElementById('confirm-modal'), ok = document.getElementById('cm-ok'),
+        cancel = document.getElementById('cm-cancel'), icon = document.getElementById('cm-icon'),
+        txt = document.getElementById('cm-text'), pending = null, back = null;
+    function open(text, go) {
+        var danger = /delete|remove|cancel|decline|reject/i.test(text);
+        txt.textContent = text;
+        ok.textContent = /delete/i.test(text) ? 'Delete' : /remove/i.test(text) ? 'Remove' : /log out/i.test(text) ? 'Log out' : 'Confirm';
+        ok.className = 'rounded px-3 py-2 text-[13px] font-semibold text-white ' + (danger ? 'bg-red-600 hover:bg-red-700' : 'bg-navy-800 hover:bg-navy-900');
+        icon.className = 'flex size-8 shrink-0 items-center justify-center rounded ' + (danger ? 'bg-red-100 text-red-600' : 'bg-slate-100 text-navy-800');
+        back = document.activeElement; pending = go;
+        m.classList.remove('hidden'); m.classList.add('flex'); ok.focus();
+    }
+    function close() { m.classList.add('hidden'); m.classList.remove('flex'); pending = null; if (back && back.focus) back.focus(); }
+    ok.addEventListener('click', function () { var g = pending; close(); if (g) g(); });
+    cancel.addEventListener('click', close);
+    m.addEventListener('click', function (e) { if (e.target === m) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.classList.contains('hidden')) close(); });
+
+    document.addEventListener('submit', function (e) {
+        var f = e.target;
+        if (!f.matches || !f.matches('form[data-confirm]') || f.dataset.confirmed) return;
+        e.preventDefault(); e.stopImmediatePropagation();
+        var sub = e.submitter;
+        open(f.dataset.confirm, function () { f.dataset.confirmed = '1'; if (f.requestSubmit) f.requestSubmit(sub && sub.form === f ? sub : undefined); else f.submit(); });
+    }, true);
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[data-confirm]');
+        if (!a) return;
+        e.preventDefault();
+        open(a.dataset.confirm, function () { location.href = a.href; });
+    }, true);
+
+    document.addEventListener('DOMContentLoaded', function () {
+                    });
+})();
+</script>
+<script>
+(function () {
+  function note() {
+    var t = document.getElementById('pm-demo-toast');
+    if (!t) {
+      t = document.createElement('div'); t.id = 'pm-demo-toast'; t.setAttribute('role', 'status');
+      t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10000;background:#001028;color:#fff;font:500 14px/1.4 Inter,system-ui,sans-serif;padding:10px 16px;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.3);max-width:90vw;text-align:center';
+      document.body.appendChild(t);
+    }
+    t.textContent = 'This is a preview. Booking, logins and messages work in the full app.';
+    t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(function () { t.style.display = 'none'; }, 3200);
+  }
+  document.addEventListener('submit', function (e) { e.preventDefault(); e.stopImmediatePropagation(); note(); }, true);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-demo-off]');
+    if (a) { e.preventDefault(); e.stopImmediatePropagation(); note(); }
+  }, true);
+})();
+</script>
+</body>
+</html>

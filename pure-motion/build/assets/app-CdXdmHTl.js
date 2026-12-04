@@ -1,0 +1,1 @@
+(function(){function e(){var e=document.querySelector(`body > footer`);document.documentElement.style.setProperty(`--fh`,(e?e.offsetHeight:0)+`px`)}window.addEventListener(`load`,e),window.addEventListener(`resize`,e),document.addEventListener(`DOMContentLoaded`,e)})();

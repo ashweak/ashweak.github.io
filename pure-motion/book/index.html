@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta name="robots" content="noindex">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/pure-motion/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/pure-motion/images/apple-touch-icon.png">
+    <title>PureMotion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="/pure-motion/build/assets/app-DEsidEah.css" /><link rel="modulepreload" as="script" href="/pure-motion/build/assets/app-CdXdmHTl.js" /><link rel="stylesheet" href="/pure-motion/build/assets/app-DEsidEah.css" /><script type="module" src="/pure-motion/build/assets/app-CdXdmHTl.js"></script></head>
+<body class="flex min-h-screen flex-col bg-white font-sans text-slate-800 antialiased"><div id="pm-demo-bar" style="position:sticky;top:0;z-index:9999;background:#f48028;color:#001028;font:600 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px">Live preview of Pure Motion by Lance Agua — booking, logins and messages are turned off here.</div>
+
+    <div id="offline-banner" class="hidden bg-red-600 px-4 py-2 text-center text-sm text-white">
+        <svg class="mr-1 inline size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m3 3 8.735 8.735m0 0a.374.374 0 1 1 .53.53m-.53-.53.53.53m0 0L21 21M14.652 9.348a3.75 3.75 0 0 1 0 5.304m2.121-7.425a6.75 6.75 0 0 1 0 9.546m2.121-11.667c3.808 3.807 3.808 9.98 0 13.788m-9.546-4.242a3.733 3.733 0 0 1-1.06-2.122m-1.061 4.243a6.75 6.75 0 0 1-1.625-6.929m-.496 9.05c-3.068-3.067-3.664-7.67-1.79-11.334M12 12h.008v.008H12V12Z"/>
+</svg>        You appear to be offline. Some actions may not work until you reconnect.
+    </div>
+
+    <header data-header class="sticky top-0 z-40 border-b border-white/10 bg-navy-950 text-white transition-shadow duration-200">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-3 py-1.5 sm:px-4 sm:py-3">
+            <a href="/pure-motion/" class="flex items-center gap-2 sm:gap-3" aria-label="Pure Motion Basketball home">
+                <img src="/pure-motion/images/logo-mark.png" alt="" class="h-7 w-auto border-0 outline-none sm:h-10">
+                <span class="leading-none">
+                    <span class="block whitespace-nowrap font-display text-xl font-extrabold uppercase tracking-wide text-white sm:text-2xl">Pure <span class="text-accent-500">Motion</span></span>
+                    <span class="block text-[7px] font-semibold uppercase tracking-[0.28em] text-slate-300 sm:text-[10px] sm:tracking-[0.35em]">Basketball</span>
+                </span>
+            </a>
+
+                        <nav aria-label="Main" class="hidden items-center gap-6 lg:flex xl:gap-8">
+                <a href="/pure-motion/#programs" class="relative py-2 text-sm font-semibold text-slate-300 transition hover:text-white after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent-500 after:transition hover:after:scale-x-100">Programs</a>
+                <a href="/pure-motion/schedule/" class="relative py-2 text-sm font-semibold text-slate-300 transition hover:text-white after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent-500 after:transition hover:after:scale-x-100 ">Schedule</a>
+                <a href="/pure-motion/coaches/" class="relative py-2 text-sm font-semibold text-slate-300 transition hover:text-white after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent-500 after:transition hover:after:scale-x-100 ">Coaches</a>
+                <a href="/pure-motion/#contact" class="relative py-2 text-sm font-semibold text-slate-300 transition hover:text-white after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent-500 after:transition hover:after:scale-x-100">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+    <a href="#" data-demo-off title="Log in" aria-label="Log in" class="hidden items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:text-white lg:inline-flex">
+        <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75"/>
+</svg>        <span class="hidden sm:inline">Log in</span>
+    </a>
+                <a href="/pure-motion/book/" class="btn-primary whitespace-nowrap !px-3 !py-2 sm:!px-4" aria-label="Book a session">
+                    <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z"/>
+</svg>                    <span class="hidden sm:inline">Book a session</span>
+                </a>
+                <button id="menu-btn" type="button" class="rounded-lg p-2 hover:bg-white/10" aria-label="Open menu" aria-expanded="false">
+                    <svg class="size-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+</svg>                </button>
+            </div>
+        </div>
+        <div id="menu-backdrop" class="fixed inset-0 z-40 hidden bg-black/50"></div>
+        <nav id="mobile-menu" aria-label="Mobile menu" class="hidden fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col overflow-y-auto bg-navy-950 px-4 pb-5 pt-4 shadow-2xl animate-[menu-in_.2s_ease-out]">
+            
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <span class="flex items-center gap-2">
+                    <img src="/pure-motion/images/logo-mark.png" alt="" class="h-7 w-auto">
+                    <span class="text-sm font-semibold uppercase tracking-[0.2em] text-slate-300">Menu</span>
+                </span>
+                <button type="button" id="menu-close" class="rounded-md p-2 text-slate-400 hover:bg-white/5 hover:text-white" aria-label="Close menu"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+</svg></button>
+            </div>
+
+                            <a href="#" data-demo-off class="flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] font-medium text-slate-200 transition hover:bg-white/5 hover:text-white mt-3"><svg class="size-5 shrink-0 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75"/>
+</svg> Log in</a>
+            
+            <a href="/pure-motion/book/" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] font-medium text-slate-200 transition hover:bg-white/5 hover:text-white mt-1 !text-accent-500 hover:!text-accent-400"><svg class="size-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z"/>
+</svg> Book a session</a>
+
+            <p class="px-3 pb-1 pt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Explore</p>
+            <a href="/pure-motion/#programs" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] font-medium text-slate-200 transition hover:bg-white/5 hover:text-white"><svg class="size-5 shrink-0 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/>
+</svg> Programs</a>
+            <a href="/pure-motion/schedule/" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] font-medium text-slate-200 transition hover:bg-white/5 hover:text-white "><svg class="size-5 shrink-0 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/>
+</svg> Schedule</a>
+            <a href="/pure-motion/coaches/" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] font-medium text-slate-200 transition hover:bg-white/5 hover:text-white "><svg class="size-5 shrink-0 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/>
+</svg> Coaches</a>
+            <a href="/pure-motion/results/" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] font-medium text-slate-200 transition hover:bg-white/5 hover:text-white "><svg class="size-5 shrink-0 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 0 1 3 3h-15a3 3 0 0 1 3-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 0 1-.982-3.172M9.497 14.25a7.454 7.454 0 0 0 .981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 0 0 7.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 0 0 2.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 0 1 2.916.52 6.003 6.003 0 0 1-5.395 4.972m0 0a6.726 6.726 0 0 1-2.749 1.35m0 0a6.772 6.772 0 0 1-3.044 0"/>
+</svg> Results</a>
+                            <a href="/pure-motion/training/" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] font-medium text-slate-200 transition hover:bg-white/5 hover:text-white "><svg class="size-5 shrink-0 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+  <path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 0 1 0 .656l-5.603 3.113a.375.375 0 0 1-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112Z"/>
+</svg> Online training</a>
+                        <a href="/pure-motion/reviews/" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] font-medium text-slate-200 transition hover:bg-white/5 hover:text-white "><svg class="size-5 shrink-0 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"/>
+</svg> Reviews</a>
+            <a href="/pure-motion/#contact" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] font-medium text-slate-200 transition hover:bg-white/5 hover:text-white"><svg class="size-5 shrink-0 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/>
+</svg> Contact</a>
+
+                    </nav>
+    </header>
+            <div id="page-back-wrap" class="mx-auto w-full max-w-6xl px-4 pt-4">
+            <a id="page-back" href="/pure-motion/" class="inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-navy-800 transition hover:text-accent-600"><svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
+</svg> Back</a>
+        </div>
+        <script>
+        (function () {
+            var a = document.getElementById('page-back'), w = document.getElementById('page-back-wrap');
+            a.addEventListener('click', function (e) {
+                try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (_) {}
+            });
+            document.addEventListener('DOMContentLoaded', function () {
+                var sec = [].slice.call(document.querySelectorAll('section')).find(function (x) { return !x.closest('header, footer, nav'); });
+                if (sec) { a.classList.add('mb-3'); sec.insertBefore(a, sec.firstChild); w.remove(); }
+            });
+        })();
+        </script>
+        <script>
+    (function () {
+        var m = document.getElementById('mobile-menu'), b = document.getElementById('menu-backdrop'),
+            btn = document.getElementById('menu-btn'), x = document.getElementById('menu-close');
+        if (!m || !btn || !b) return;
+        function sync() { var open = !m.classList.contains('hidden'); b.classList.toggle('hidden', !open); document.documentElement.style.overflow = open ? 'hidden' : ''; }
+        new MutationObserver(sync).observe(m, { attributes: true, attributeFilter: ['class'] });
+        function close() { if (!m.classList.contains('hidden')) btn.click(); }
+        b.addEventListener('click', close);
+        x.addEventListener('click', close);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+        m.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    })();
+    </script>
+    <script>
+        (function () {
+            var h = document.querySelector('[data-header]');
+            function f() { h.classList.toggle('shadow-lg', scrollY > 8); h.classList.toggle('shadow-black/30', scrollY > 8); }
+            addEventListener('scroll', f, { passive: true }); f();
+        })();
+    </script>
+
+    
+    <main class="flex-1">
+                        <section class="mx-auto max-w-6xl overflow-x-clip px-4 py-6 sm:py-10">
+        <h1 class="font-display text-3xl font-bold uppercase text-navy-800 sm:text-4xl">Request a session</h1>
+        <p class="mt-2 text-sm text-slate-600 sm:text-base">Send us the day and hours you are free. The coach will reply by email to confirm the exact time. Times are in Asia/Manila.</p>
+
+        <div class="mt-4 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start xl:grid-cols-[minmax(0,1fr)_24rem]">
+        <div class="min-w-0">
+        
+
+        
+        
+        <form method="GET" action="/pure-motion/book/" class="mt-4 space-y-4 rounded-xl bg-slate-50 p-3 sm:p-5">
+            <h2 class="flex items-center gap-2 font-display text-xl font-bold uppercase text-navy-800"><span class="flex size-7 items-center justify-center rounded-full bg-accent-500 text-sm text-navy-950">1</span> What and when?</h2>
+
+            <div>
+                <label for="service" class="text-sm font-medium">Service <span class="text-red-600">*</span></label>
+                <div class="relative">
+                    <button type="button" id="svc-btn" aria-haspopup="listbox" aria-expanded="false" class="input flex items-center justify-between gap-2 text-left">
+                        <span id="svc-text" class="truncate">Choose a service</span>
+                        <svg class="size-5 shrink-0 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+</svg>                    </button>
+                    <div id="svc-list" role="listbox" class="absolute inset-x-0 top-full z-40 mt-1.5 hidden max-h-72 space-y-1 overflow-y-auto rounded-xl bg-white p-1.5 shadow-2xl ring-1 ring-black/5"></div>
+                </div>
+                <select id="service" name="service" required tabindex="-1" aria-hidden="true" class="sr-only">
+                    <option value="">Choose a service</option>
+                    <option value="1" data-min="60" data-days="" >1-on-1 Training (60 min)</option><option value="2" data-min="90" data-days="" >Group Session (90 min)</option><option value="3" data-min="45" data-days="" >Online Coaching (45 min)</option>                </select>
+                <p id="dur-note" class="mt-1 hidden items-center gap-1 text-xs text-slate-500"><svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+</svg> <span></span></p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3 [&>div]:min-w-0">
+                <div>
+                    <label for="date" class="text-sm font-medium">Day <span class="text-red-600">*</span></label>
+                    <div class="relative">
+                        <input type="hidden" id="date" name="date" value="" data-min="2026-12-04">
+                        <button type="button" id="date-btn" aria-haspopup="dialog" aria-expanded="false" class="input flex items-center justify-between gap-2 text-left"><span id="date-text" class="truncate">Choose a day</span><svg class="size-5 shrink-0 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z"/>
+</svg></button>
+                        <div id="date-pop" class="absolute left-0 top-full z-40 mt-1.5 hidden w-72 max-w-[calc(100vw-2rem)] rounded-2xl bg-white p-3 shadow-2xl ring-1 ring-black/5"></div>
+                    </div>
+                    <p id="date-err" class="mt-1 hidden items-center gap-1 text-sm text-red-600"><svg class="size-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"/>
+</svg> Please choose a day.</p>
+                    <p class="mt-1 text-xs text-slate-500">Open days are marked on the calendar.</p>
+                </div>
+            </div>
+
+
+
+            <details data-more-options class="group rounded-lg bg-white ring-1 ring-slate-200" >
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-3 text-sm font-semibold text-navy-800">
+                    <span class="flex items-center gap-2"><svg class="size-5 text-accent-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75"/>
+</svg> More options <span class="font-normal text-slate-500">(hours, location, coach)</span></span>
+                    <svg class="size-4 shrink-0 text-slate-400 transition group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+</svg>                </summary>
+                <div class="space-y-4 p-3 pt-1">
+                <div>
+                    <label for="location" class="text-sm font-medium">Where</label>
+                    <select id="location" name="location" class="input">
+                        <option value="">Any location</option>
+                        <option value="3" data-services="1" >Client&#039;s place</option><option value="1" data-services="1,2" >Main gym</option><option value="4" data-services="3" >Online</option><option value="2" data-services="1,2" >Outdoor court</option>                    </select>
+                </div>
+            <fieldset class="min-w-0 rounded-lg border border-dashed border-slate-300 p-3">
+                <legend class="px-1 text-sm font-medium">What hours are you free that day? <span class="font-normal text-slate-500">(optional)</span></legend>
+                <div class="grid grid-cols-2 gap-3 [&>div]:min-w-0">
+                    <div><label class="text-xs text-slate-600">I'm free from</label><input type="hidden" id="from" name="from" value=""><button type="button" data-tp="from" class="input flex items-center justify-between gap-2 text-left"><span data-tp-text class="truncate">Any time</span><svg class="size-5 shrink-0 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+</svg></button></div>
+                    <div><label class="text-xs text-slate-600">until</label><input type="hidden" id="to" name="to" value=""><button type="button" data-tp="to" class="input flex items-center justify-between gap-2 text-left"><span data-tp-text class="truncate">Any time</span><svg class="size-5 shrink-0 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+</svg></button></div>
+                </div>
+                <p class="mt-2 flex gap-1 text-xs text-slate-500"><svg class="size-4 shrink-0 text-accent-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/>
+</svg> Example: 4:00 PM to 8:00 PM. The coach will choose a time inside it. Leave blank to see all open times.</p>
+            </fieldset>
+            <div>
+                <label for="coach" class="text-sm font-medium">Coach <span class="font-normal text-slate-500">(optional)</span></label>
+                <select id="coach" name="coach" class="input">
+                    <option value="">No preference</option>
+                                    </select>
+            </div>
+
+                </div>
+            </details>
+
+            <button class="btn-primary w-full"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/>
+</svg> Show available times</button>
+        </form>
+        
+
+                </div>
+        <aside class="order-first w-full min-w-0 max-w-none sm:mx-0 sm:max-w-md lg:order-none lg:max-w-none lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
+            <details id="days" class="w-full rounded-xl border border-slate-200 bg-white">
+                <summary class="flex cursor-pointer list-none items-center gap-2 px-3 py-3 text-sm font-semibold text-navy-800 lg:cursor-default"><svg class="size-5 text-accent-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z"/>
+</svg> Open days</summary>
+                <div class="p-3 pt-0"><div data-schedule>
+            
+        <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+            <div class="flex items-center gap-1">
+                <span class="p-1.5 text-slate-300"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/>
+</svg></span>                <p class="min-w-28 text-center font-display text-lg font-bold uppercase text-navy-800">December 2026</p>
+                <a href="/pure-motion/book/_month-2027-01/" data-keep-scroll aria-label="Next month" title="Next month" class="rounded-lg p-1.5 text-navy-800 hover:bg-slate-100"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg></a>            </div>
+            <p class="text-xs text-slate-500">Asia/Manila</p>
+        </div>
+
+                <div class="mt-3 grid grid-cols-7 gap-y-1.5 text-center">
+            <span class="pb-1 text-[11px] font-semibold text-slate-400">M</span><span class="pb-1 text-[11px] font-semibold text-slate-400">T</span><span class="pb-1 text-[11px] font-semibold text-slate-400">W</span><span class="pb-1 text-[11px] font-semibold text-slate-400">T</span><span class="pb-1 text-[11px] font-semibold text-slate-400">F</span><span class="pb-1 text-[11px] font-semibold text-slate-400">S</span><span class="pb-1 text-[11px] font-semibold text-slate-400">S</span>            <span></span>                                            <div class="flex justify-center">
+                                            <span aria-label="Tuesday, Dec 1: Past" title="Tuesday, Dec 1: Past" class="flex size-9 items-center justify-center rounded-full text-sm text-slate-300 ">1</span>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <span aria-label="Wednesday, Dec 2: Past" title="Wednesday, Dec 2: Past" class="flex size-9 items-center justify-center rounded-full text-sm text-slate-300 ">2</span>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <span aria-label="Thursday, Dec 3: Past" title="Thursday, Dec 3: Past" class="flex size-9 items-center justify-center rounded-full text-sm text-slate-300 ">3</span>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <span aria-label="Friday, Dec 4: Fully booked" title="Friday, Dec 4: Fully booked" class="flex size-9 items-center justify-center rounded-full text-sm text-slate-400 line-through ring-2 ring-accent-500 ring-offset-1">4</span>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Saturday, Dec 5: Open" title="Saturday, Dec 5: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">5</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <span aria-label="Sunday, Dec 6: Closed" title="Sunday, Dec 6: Closed" class="flex size-9 items-center justify-center rounded-full text-sm text-slate-300 ">6</span>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Monday, Dec 7: Open" title="Monday, Dec 7: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">7</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Tuesday, Dec 8: Open" title="Tuesday, Dec 8: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">8</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Wednesday, Dec 9: Open" title="Wednesday, Dec 9: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">9</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Thursday, Dec 10: Open" title="Thursday, Dec 10: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">10</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Friday, Dec 11: Open" title="Friday, Dec 11: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">11</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Saturday, Dec 12: Open" title="Saturday, Dec 12: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">12</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <span aria-label="Sunday, Dec 13: Closed" title="Sunday, Dec 13: Closed" class="flex size-9 items-center justify-center rounded-full text-sm text-slate-300 ">13</span>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Monday, Dec 14: Open" title="Monday, Dec 14: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">14</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Tuesday, Dec 15: Open" title="Tuesday, Dec 15: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">15</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Wednesday, Dec 16: Open" title="Wednesday, Dec 16: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">16</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Thursday, Dec 17: Open" title="Thursday, Dec 17: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">17</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Friday, Dec 18: Open" title="Friday, Dec 18: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">18</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Saturday, Dec 19: Open" title="Saturday, Dec 19: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">19</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <span aria-label="Sunday, Dec 20: Closed" title="Sunday, Dec 20: Closed" class="flex size-9 items-center justify-center rounded-full text-sm text-slate-300 ">20</span>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Monday, Dec 21: Open" title="Monday, Dec 21: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">21</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Tuesday, Dec 22: Open" title="Tuesday, Dec 22: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">22</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Wednesday, Dec 23: Open" title="Wednesday, Dec 23: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">23</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Thursday, Dec 24: Open" title="Thursday, Dec 24: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">24</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Friday, Dec 25: Open" title="Friday, Dec 25: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">25</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Saturday, Dec 26: Open" title="Saturday, Dec 26: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">26</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <span aria-label="Sunday, Dec 27: Closed" title="Sunday, Dec 27: Closed" class="flex size-9 items-center justify-center rounded-full text-sm text-slate-300 ">27</span>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Monday, Dec 28: Open" title="Monday, Dec 28: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">28</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Tuesday, Dec 29: Open" title="Tuesday, Dec 29: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">29</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Wednesday, Dec 30: Open" title="Wednesday, Dec 30: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">30</a>
+                                    </div>
+                                            <div class="flex justify-center">
+                                            <a href="#" data-demo-off aria-label="Thursday, Dec 31: Open" title="Thursday, Dec 31: Open" class="flex size-9 items-center justify-center rounded-full text-sm transition focus-visible:ring-2 focus-visible:ring-accent-400 bg-navy-800/10 font-semibold text-navy-800 hover:bg-navy-800 hover:text-white ">31</a>
+                                    </div>
+                    </div>
+
+        <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-slate-500">
+            <li class="flex items-center gap-1.5"><span class="size-3.5 rounded-full bg-navy-800/10 ring-1 ring-navy-800/20"></span> Open</li>
+            <li class="flex items-center gap-1.5"><span class="size-3.5 rounded-full border border-navy-800/40"></span> Few left</li>
+            <li class="flex items-center gap-1.5"><span class="size-3.5 rounded-full bg-navy-800"></span> Selected</li>
+            <li class="flex items-center gap-1.5"><span class="size-3.5 rounded-full ring-2 ring-accent-500"></span> Today</li>
+        </ul>
+
+            </div>
+</div>
+            </details>
+        </aside>
+        </div>
+    </section>
+
+    <script>
+        const svc = document.getElementById('service'), loc = document.getElementById('location'), note = document.getElementById('dur-note');
+        function filterLocations() {
+            [...loc.options].forEach(o => {
+                if (!o.value) return;
+                const ok = !svc.value || o.dataset.services.split(',').includes(svc.value);
+                o.hidden = !ok; o.disabled = !ok;
+                if (!ok && o.selected) loc.value = '';
+            });
+            const m = svc.selectedOptions[0]?.dataset.min;
+            note.classList.toggle('hidden', !m); note.classList.toggle('flex', !!m);
+            if (m) {
+                var dn = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], dd = svc.selectedOptions[0].dataset.days;
+                note.querySelector('span').textContent = 'This session takes ' + m + ' minutes.' + (dd ? ' Offered on ' + dd.split(',').map(function (x) { return dn[+x]; }).join(', ') + '.' : '');
+            }
+        }
+        svc.addEventListener('change', filterLocations); filterLocations();
+
+        (function () {
+            var co = document.getElementById('coach'); if (!co) return;
+            function f() {
+                [].forEach.call(co.options, function (o) {
+                    if (!o.value) return;
+                    var list = (o.dataset.services || '').split(',').filter(Boolean);
+                    var ok = !svc.value || !list.length || list.indexOf(svc.value) > -1;
+                    o.hidden = !ok; o.disabled = !ok;
+                    if (!ok && o.selected) { co.value = ''; co.dispatchEvent(new Event('change')); }
+                });
+            }
+            svc.addEventListener('change', f); f();
+        })();
+
+        (function () {
+            var btn = document.getElementById('svc-btn'), list = document.getElementById('svc-list'), txt = document.getElementById('svc-text');
+            function label() {
+                var o = svc.selectedOptions[0];
+                txt.textContent = svc.value ? o.text.replace(/\s*\(\d+ min\)$/, '') : 'Choose a service';
+                txt.classList.toggle('text-slate-400', !svc.value);
+            }
+            function build() {
+                list.innerHTML = '';
+                [].forEach.call(svc.options, function (o) {
+                    if (!o.value) return;
+                    var on = o.value === svc.value, b = document.createElement('button'), n = document.createElement('span'), t = document.createElement('span');
+                    b.type = 'button'; b.dataset.v = o.value; b.setAttribute('role', 'option'); b.setAttribute('aria-selected', on);
+                    b.className = 'flex w-full items-center justify-between gap-3 rounded-lg px-3 py-3 text-left text-sm transition ' + (on ? 'bg-navy-800 font-semibold text-white' : 'text-navy-900 hover:bg-navy-800/10');
+                    n.className = 'min-w-0 truncate'; n.textContent = o.text.replace(/\s*\(\d+ min\)$/, '');
+                    t.className = 'shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ' + (on ? 'bg-white/20' : 'bg-slate-100 text-slate-600');
+                    t.textContent = (o.dataset.min || '') + ' min';
+                    b.appendChild(n); b.appendChild(t); list.appendChild(b);
+                });
+            }
+            function close() { list.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); }
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                if (!list.classList.contains('hidden')) return close();
+                build(); list.classList.remove('hidden'); btn.setAttribute('aria-expanded', 'true');
+            });
+            list.addEventListener('click', function (e) {
+                e.stopPropagation();
+                var b = e.target.closest('[data-v]'); if (!b) return;
+                svc.value = b.dataset.v; svc.dispatchEvent(new Event('change')); close();
+            });
+            svc.addEventListener('change', label);
+            document.addEventListener('click', close);
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+            label();
+        })();
+
+        const dd = document.getElementById('days'), mq = matchMedia('(min-width:1024px)');
+        const sync = () => { if (mq.matches) dd.open = true; };
+        sync(); mq.addEventListener('change', sync);
+        dd.querySelector('summary').addEventListener('click', e => { if (mq.matches) e.preventDefault(); });
+
+        const es = document.getElementById('error-summary');
+        if (es) es.focus();
+        const sb = document.getElementById('send-btn');
+        if (sb) sb.closest('form').addEventListener('submit', () => { sb.disabled = true; sb.classList.add('opacity-60'); });
+    </script>
+<script>
+(function () {
+    var BASE = 'block w-full rounded-lg py-2 text-center text-sm ';
+    var ON = 'bg-navy-800 font-semibold text-white';
+    var OFF = 'text-navy-900 hover:bg-accent-500/20';
+    var panel = document.createElement('div');
+    panel.className = 'fixed z-50 hidden w-64 max-w-[calc(100vw-1.5rem)] rounded-2xl bg-white p-3 shadow-2xl ring-1 ring-black/5';
+    document.body.appendChild(panel);
+    var cur = null, st = {};
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function parse(v) { if (!v) return {}; var p = v.split(':'), h = +p[0]; return { h: (h % 12) || 12, m: +p[1], a: h < 12 ? 'AM' : 'PM' }; }
+    function val() {
+        if (st.h == null && st.m == null && st.a == null) return '';
+        return pad(((st.h || 12) % 12) + ((st.a || 'PM') === 'PM' ? 12 : 0)) + ':' + pad(st.m || 0);
+    }
+    function paint(b) {
+        var v = document.getElementById(b.dataset.tp).value, t = b.querySelector('[data-tp-text]'), s = parse(v);
+        t.textContent = v ? s.h + ':' + pad(s.m) + ' ' + s.a : 'Any time';
+        t.classList.toggle('text-slate-400', !v);
+    }
+    function save() { document.getElementById(cur.dataset.tp).value = val(); paint(cur); }
+    function col(k, items, sel) {
+        return '<div data-col class="relative h-48 flex-1 space-y-1 overflow-y-auto pr-1 [scrollbar-width:thin]">' + items.map(function (i) {
+            return '<button type="button" data-k="' + k + '" data-v="' + i[0] + '" class="' + BASE + (String(sel) === String(i[0]) ? ON : OFF) + '">' + i[1] + '</button>';
+        }).join('') + '</div>';
+    }
+    function render() {
+        var H = [], M = [], i;
+        for (i = 1; i <= 12; i++) H.push([i, i]);
+        for (i = 0; i < 60; i++) M.push([i, pad(i)]);
+        panel.innerHTML = '<div class="mb-2 flex items-center justify-between"><p class="text-sm font-semibold text-navy-800">' + (cur.dataset.tp === 'from' ? 'Free from' : 'Free until') + '</p><button type="button" data-clear class="text-xs font-semibold text-slate-500 hover:text-accent-600">Clear</button></div>'
+            + '<div class="flex gap-2">' + col('h', H, st.h) + col('m', M, st.m) + col('a', [['AM', 'AM'], ['PM', 'PM']], st.a) + '</div>'
+            + '<button type="button" data-done class="btn-primary mt-3 w-full">Done</button>';
+        panel.querySelectorAll('[data-col]').forEach(function (c) {
+            var s = c.querySelector('.bg-navy-800');
+            if (s) c.scrollTop = s.offsetTop - c.clientHeight / 2 + s.clientHeight / 2;
+        });
+    }
+    function close() { panel.classList.add('hidden'); cur = null; }
+    function open(b) {
+        cur = b; st = parse(document.getElementById(b.dataset.tp).value);
+        panel.classList.remove('hidden'); render();
+        var r = b.getBoundingClientRect();
+        if (innerWidth < 640) {
+            panel.style.cssText = 'left:0;right:0;bottom:0;top:auto;width:100%;max-width:none;border-radius:1rem 1rem 0 0;padding-bottom:max(0.75rem,env(safe-area-inset-bottom))';
+        } else {
+            panel.style.cssText = '';
+            panel.style.top = Math.max(8, Math.min(r.bottom + 6, innerHeight - panel.offsetHeight - 12)) + 'px';
+            panel.style.left = Math.max(12, Math.min(r.left, innerWidth - panel.offsetWidth - 12)) + 'px';
+        }
+    }
+    document.querySelectorAll('[data-tp]').forEach(function (b) {
+        paint(b);
+        b.addEventListener('click', function (e) { e.stopPropagation(); var was = cur === b; close(); if (!was) open(b); });
+    });
+    panel.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var x = e.target.closest('button'); if (!x || !cur) return;
+        if (x.hasAttribute('data-clear')) { st = {}; save(); close(); return; }
+        if (x.hasAttribute('data-done')) { close(); return; }
+        var k = x.dataset.k; if (!k) return;
+        var fresh = st.h == null && st.m == null && st.a == null;
+        st[k] = k === 'a' ? x.dataset.v : +x.dataset.v;
+        if (fresh) { if (st.h == null) st.h = 12; if (st.m == null) st.m = 0; if (st.a == null) st.a = 'PM'; save(); render(); return; }
+        Array.prototype.forEach.call(x.parentNode.children, function (b) { b.className = BASE + (b === x ? ON : OFF); });
+        save();
+    });
+    document.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    addEventListener('scroll', function () { if (innerWidth >= 640) close(); }, { passive: true });
+})();
+</script>
+<script>
+(function () {
+    var inp = document.getElementById('date'), btn = document.getElementById('date-btn'), pop = document.getElementById('date-pop'), txt = document.getElementById('date-text'), err = document.getElementById('date-err');
+    var min = inp.dataset.min, MN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var view;
+    function p2(n) { return (n < 10 ? '0' : '') + n; }
+    function ymd(y, m, d) { return y + '-' + p2(m + 1) + '-' + p2(d); }
+    function parse(v) { var a = v.split('-'); return new Date(+a[0], +a[1] - 1, +a[2]); }
+    function label() {
+        if (inp.value) { txt.textContent = parse(inp.value).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }); txt.classList.remove('text-slate-400'); }
+        else { txt.textContent = 'Choose a day'; txt.classList.add('text-slate-400'); }
+    }
+    function render() {
+        var y = view.getFullYear(), m = view.getMonth(), lead = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate();
+        var mn = parse(min), canPrev = y * 12 + m > mn.getFullYear() * 12 + mn.getMonth();
+        var arrow = function (d, ok, path) { return '<button type="button" data-nav="' + d + '"' + (ok ? '' : ' disabled') + ' aria-label="' + (d < 0 ? 'Previous' : 'Next') + ' month" class="rounded-lg p-1.5 text-navy-800 hover:bg-slate-100 disabled:text-slate-300 disabled:hover:bg-transparent"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="' + path + '"/></svg></button>'; };
+        var h = '<div class="mb-2 flex items-center justify-between">' + arrow(-1, canPrev, 'M15.75 19.5 8.25 12l7.5-7.5') + '<p class="font-display text-base font-bold uppercase text-navy-800">' + MN[m] + ' ' + y + '</p>' + arrow(1, true, 'm8.25 4.5 7.5 7.5-7.5 7.5') + '</div>';
+        h += '<div class="grid grid-cols-7 gap-y-1 text-center">';
+        ['M','T','W','T','F','S','S'].forEach(function (w) { h += '<span class="pb-1 text-[11px] font-semibold text-slate-400">' + w + '</span>'; });
+        for (var i = 0; i < lead; i++) h += '<span></span>';
+        for (var d = 1; d <= n; d++) {
+            var v = ymd(y, m, d), past = v < min, on = v === inp.value, today = v === min;
+            h += '<div class="flex justify-center"><button type="button" data-d="' + v + '"' + (past ? ' disabled' : '') + ' class="flex size-9 items-center justify-center rounded-full text-sm transition ' + (on ? 'bg-navy-800 font-semibold text-white' : past ? 'text-slate-300' : 'font-medium text-navy-900 hover:bg-navy-800/10') + (today ? ' ring-2 ring-accent-500 ring-offset-1' : '') + '">' + d + '</button></div>';
+        }
+        pop.innerHTML = h + '</div><div class="mt-2 flex justify-end"><button type="button" data-today class="text-xs font-semibold text-navy-800 hover:text-accent-600">Today</button></div>';
+    }
+    function close() { pop.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); }
+    function pick(v) { inp.value = v; label(); err.classList.add('hidden'); err.classList.remove('flex'); close(); }
+    btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var was = !pop.classList.contains('hidden');
+        document.dispatchEvent(new Event('click'));
+        if (was) return;
+        var b = inp.value ? parse(inp.value) : parse(min);
+        view = new Date(b.getFullYear(), b.getMonth(), 1);
+        render(); pop.classList.remove('hidden'); btn.setAttribute('aria-expanded', 'true');
+    });
+    pop.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var x = e.target.closest('button'); if (!x || x.disabled) return;
+        if (x.dataset.nav) { view = new Date(view.getFullYear(), view.getMonth() + +x.dataset.nav, 1); render(); }
+        else if (x.dataset.d) pick(x.dataset.d);
+        else if (x.hasAttribute('data-today')) pick(min);
+    });
+    document.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    inp.closest('form').addEventListener('submit', function (e) {
+        if (!inp.value) { e.preventDefault(); err.classList.remove('hidden'); err.classList.add('flex'); btn.focus(); }
+    });
+    label();
+})();
+
+(function () {
+    var CH = '<svg class="size-5 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>';
+    var all = [];
+    ['location', 'coach'].forEach(function (id) {
+        var sel = document.getElementById(id); if (!sel) return;
+        var wrap = document.createElement('div'), btn = document.createElement('button'), txt = document.createElement('span'), list = document.createElement('div');
+        wrap.className = 'relative';
+        btn.type = 'button'; btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
+        btn.className = 'input flex items-center justify-between gap-2 text-left';
+        txt.className = 'truncate'; btn.appendChild(txt); btn.insertAdjacentHTML('beforeend', CH);
+        list.setAttribute('role', 'listbox');
+        list.className = 'absolute inset-x-0 top-full z-40 mt-1.5 hidden max-h-72 space-y-1 overflow-y-auto rounded-xl bg-white p-1.5 shadow-2xl ring-1 ring-black/5';
+        wrap.appendChild(btn); wrap.appendChild(list);
+        sel.parentNode.insertBefore(wrap, sel);
+        sel.className = 'sr-only'; sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+        function label() { var o = sel.selectedOptions[0]; txt.textContent = o ? o.text : ''; txt.classList.toggle('text-slate-400', !sel.value); }
+        function build() {
+            list.innerHTML = '';
+            [].forEach.call(sel.options, function (o) {
+                if (o.disabled || o.hidden) return;
+                var on = o.value === sel.value, b = document.createElement('button');
+                b.type = 'button'; b.dataset.v = o.value; b.setAttribute('role', 'option'); b.setAttribute('aria-selected', on);
+                b.className = 'flex w-full items-center rounded-lg px-3 py-3 text-left text-sm transition ' + (on ? 'bg-navy-800 font-semibold text-white' : 'text-navy-900 hover:bg-navy-800/10');
+                b.textContent = o.text; list.appendChild(b);
+            });
+        }
+        function close() { list.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); }
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var was = !list.classList.contains('hidden');
+            document.dispatchEvent(new Event('click'));
+            if (was) return;
+            build(); list.classList.remove('hidden'); btn.setAttribute('aria-expanded', 'true');
+        });
+        list.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var b = e.target.closest('[data-v]'); if (!b) return;
+            sel.value = b.dataset.v; sel.dispatchEvent(new Event('change')); close();
+        });
+        sel.addEventListener('change', label);
+        document.addEventListener('click', close);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+        all.push(label); label();
+    });
+    document.getElementById('service').addEventListener('change', function () { all.forEach(function (f) { f(); }); });
+})();
+</script>
+        </main>
+
+        <footer data-footer-v2 class="bg-navy-950 text-slate-300">
+                <div class="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12 lg:py-14">
+            <div>
+                <a href="/pure-motion/" aria-label="Pure Motion home"><img src="/pure-motion/images/logo.png" alt="Pure Motion Basketball" class="h-16 w-auto"></a>
+                <p class="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">Basketball training and programs. Send a request, and your coach confirms the time by email.</p>
+            </div>
+
+            <nav aria-label="Footer">
+                <h2 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">Explore</h2>
+                <ul class="mt-4 space-y-2.5 text-sm">
+                    <li><a href="/pure-motion/#programs" class="hover:text-white">Programs</a></li>
+                    <li><a href="/pure-motion/schedule/" class="hover:text-white">Schedule</a></li>
+                    <li><a href="/pure-motion/coaches/" class="hover:text-white">Coaches</a></li>
+                    <li><a href="/pure-motion/results/" class="hover:text-white">Results</a></li>
+                    <li><a href="/pure-motion/training/" class="hover:text-white">Online training</a></li>
+                    <li><a href="/pure-motion/reviews/" class="hover:text-white">Reviews</a></li>
+                    <li><a href="/pure-motion/faq/" class="hover:text-white">FAQ</a></li>
+                    <li><a href="/pure-motion/#contact" class="hover:text-white">Contact</a></li>
+                    <li><a href="/pure-motion/book/" class="font-semibold text-accent-400 hover:text-accent-300">Request a session</a>
+</li>
+                </ul>
+            </nav>
+
+            <div>
+                <h2 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">Get in touch</h2>
+                <ul class="mt-4 space-y-3 text-sm">
+                                                                                <li class="text-slate-500">Contact details coming soon.</li>                </ul>
+            </div>
+        </div>
+
+        <div class="border-t border-white/10">
+            <div class="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+                <p>&copy; 2026 Pure Motion. All rights reserved. <span class="mx-1 opacity-40">·</span><a href="/pure-motion/privacy/" class="hover:text-white">Privacy</a> <span class="mx-1 opacity-40">·</span><a href="/pure-motion/terms/" class="hover:text-white">Terms</a> <span class="mx-1 opacity-40">·</span><a href="/pure-motion/faq/" class="hover:text-white">FAQ</a></p>
+                <a href="#" data-demo-off class="inline-flex items-center gap-1.5 hover:text-white"><svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15M12 9l3 3m0 0-3 3m3-3H2.25"/>
+</svg> Log in</a>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        const btn = document.getElementById('menu-btn');
+        btn?.addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            const open = menu.classList.toggle('hidden') === false;
+            btn.setAttribute('aria-expanded', open);
+        });
+        const banner = document.getElementById('offline-banner');
+        const sync = () => banner.classList.toggle('hidden', navigator.onLine);
+        window.addEventListener('online', sync);
+        window.addEventListener('offline', sync);
+        sync();
+    </script>
+<script>
+document.querySelectorAll('[data-toast]').forEach(function (t) {
+    var x = document.createElement('button');
+    x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.title = 'Close';
+    x.className = 'ml-auto shrink-0 self-start text-xl leading-none opacity-60 hover:opacity-100';
+    x.innerHTML = '&times;';
+    x.onclick = function () { t.remove(); };
+    t.appendChild(x);
+    if (t.className.indexOf('green') > -1) setTimeout(function () { t.remove(); }, 6000);
+});
+</script>
+<script>
+/* data-schedule-swap */
+(function () {
+    document.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var a = e.target.closest('a[data-keep-scroll]');
+        var box = a && a.closest('[data-schedule]');
+        if (!box) return;
+        e.preventDefault();
+        var idx = [].indexOf.call(document.querySelectorAll('[data-schedule]'), box);
+        box.style.opacity = '0.5'; box.style.pointerEvents = 'none';
+        fetch(a.href, { headers: { 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+            .then(function (html) {
+                var doc = new DOMParser().parseFromString(html, 'text/html');
+                var fresh = doc.querySelectorAll('[data-schedule]')[idx];
+                if (!fresh) throw new Error('missing');
+                box.replaceWith(fresh);
+                history.replaceState(null, '', a.href);
+            })
+            .catch(function () { location.href = a.href; });
+    });
+})();
+</script>
+<script>
+(function () {
+    var K = 'pm-scroll';
+    function put() { try { sessionStorage.setItem(K, JSON.stringify({ p: location.pathname, y: window.scrollY })); } catch (e) {} }
+    function samePage(href) {
+        try { var u = new URL(href, location.href); return (u.origin === location.origin && u.pathname === location.pathname && !u.hash) ? u : null; } catch (e) { return null; }
+    }
+    document.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var a = e.target.closest('a[href]');
+        if (!a || (a.target && a.target !== '_self')) return;
+        var u = samePage(a.href);
+        if (u && (a.hasAttribute('data-keep-scroll') || u.searchParams.has('month') || u.searchParams.has('page'))) put();
+    });
+    document.addEventListener('submit', function (e) {
+        var f = e.target;
+        if (f && f.hasAttribute && f.hasAttribute('data-keep-scroll')) put();
+    });
+    function restore() {
+        try {
+            var raw = sessionStorage.getItem(K); if (!raw) return;
+            var d = JSON.parse(raw);
+            if (d && d.p === location.pathname) window.scrollTo(0, d.y);
+        } catch (e) {}
+    }
+    restore();
+    addEventListener('load', function () { restore(); try { sessionStorage.removeItem(K); } catch (e) {} });
+})();
+</script>
+<button type="button" id="to-top" data-totop-v2 aria-label="Back to top" title="Back to top" tabindex="-1" class="pointer-events-none fixed bottom-4 right-4 z-50 flex size-12 translate-y-3 items-center justify-center rounded-full bg-accent-500 text-navy-950 opacity-0 shadow-xl ring-2 ring-white/30 transition duration-200 hover:bg-accent-400 focus-visible:ring-4 focus-visible:ring-accent-300 sm:bottom-6 sm:right-6">
+    <svg class="size-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18"/>
+</svg></button>
+<script>
+(function () {
+    var b = document.getElementById('to-top'), on = false, nearEnd = false, footerOn = false;
+    function set(v) {
+        if (v === on) return;
+        on = v;
+        b.classList.toggle('opacity-0', !v);
+        b.classList.toggle('translate-y-3', !v);
+        b.classList.toggle('pointer-events-none', !v);
+        b.tabIndex = v ? 0 : -1;
+    }
+    function check() {
+        var el = document.documentElement;
+        nearEnd = el.scrollHeight > innerHeight + 200 && (innerHeight + scrollY >= el.scrollHeight - 400);
+        set(nearEnd || footerOn);
+    }
+    var f = document.querySelector('footer');
+    if (f && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (en) { footerOn = en[0].isIntersecting; set(nearEnd || footerOn); }).observe(f);
+    }
+    b.addEventListener('click', function () {
+        var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    });
+    addEventListener('scroll', check, { passive: true });
+    addEventListener('resize', check);
+    addEventListener('load', check);
+    check();
+})();
+</script>
+<dialog id="login-modal" aria-label="Log in" class="m-auto w-[calc(100%-1.5rem)] max-w-[21rem] overflow-visible bg-transparent p-0 backdrop:bg-navy-950/70 md:max-w-3xl">
+    <div class="relative max-h-[92dvh] overflow-y-auto rounded-lg md:rounded-3xl">
+        <button type="button" data-login-close aria-label="Close" title="Close" class="absolute right-4 top-4 z-20 rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-navy-800"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+</svg></button>
+        <div class="flex w-full flex-col overflow-hidden bg-gradient-to-b from-rose-100 via-amber-50 to-white mx-auto max-w-[21rem] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-lg md:max-w-none md:max-h-none md:overflow-hidden md:grid md:grid-cols-2 md:rounded-3xl md:bg-white md:bg-none md:shadow-2xl md:ring-1 md:ring-black/5">
+
+    
+    <div class="relative hidden flex-col justify-between overflow-hidden bg-navy-950 p-10 text-white md:flex">
+        <svg class="pointer-events-none absolute -bottom-24 -right-24 size-80 text-white/[0.06]" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="100" cy="100" r="96"/></svg>
+        <div class="relative flex items-center gap-2.5">
+            <img src="/pure-motion/images/logo-mark.png" alt="" class="h-9 w-auto">
+            <span class="font-display text-lg font-bold uppercase tracking-widest">Pure <span class="text-accent-500">Motion</span></span>
+        </div>
+        <div class="relative">
+            <span class="mb-5 block h-0.5 w-10 bg-accent-500"></span>
+            <h2 class="font-display text-4xl font-bold uppercase leading-[1.05]">Your sessions,<br>in one place.</h2>
+            <p class="mt-3 max-w-[16rem] text-sm leading-relaxed text-slate-400">Requests, schedules and your coach, together.</p>
+        </div>
+    </div>
+
+    <div class="flex min-w-0 flex-1 flex-col md:justify-center">
+
+        
+        <div class="px-5 pt-5 md:hidden">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent-600">Pure Motion</p>
+            <h1 class="mt-1 font-display text-3xl font-bold uppercase leading-none text-navy-800">Welcome back!</h1>
+        </div>
+        <div class="relative mt-1 flex h-20 shrink-0 items-start justify-center md:hidden" aria-hidden="true">
+            <div class="absolute top-2 size-20 rounded-full bg-accent-500/50 blur-2xl"></div>
+            <svg class="relative size-20" viewBox="0 0 128 128" fill="none">
+                <circle cx="64" cy="64" r="62" fill="#f58220"/>
+                <g stroke="#0b1b3a" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"><path d="M2 64h124M64 2v124"/><path d="M22 22c26 22 26 62 0 84M106 22c-26 22-26 62 0 84"/></g>
+            </svg>
+        </div>
+
+        
+        <div class="relative z-10 -mt-6 flex flex-1 flex-col rounded-t-lg bg-white/85 px-5 pb-5 pt-5 shadow-[0_-12px_32px_rgba(11,27,58,0.08)] backdrop-blur-md sm:px-8 md:mt-0 md:flex-none md:rounded-none md:bg-transparent md:p-10 md:shadow-none md:backdrop-blur-none lg:px-14">
+            <h2 class="font-display text-xl font-bold uppercase text-navy-800 md:hidden">Log in</h2>
+            <h1 class="hidden font-display text-4xl font-bold uppercase leading-none text-navy-800 md:block">Welcome back</h1>
+            <p class="mt-2 hidden text-sm text-slate-500 md:block">Sign in to continue.</p>
+
+            
+            <form method="POST" action="#demo-off" id="lm-form" class="mt-3 space-y-3 md:mt-7 md:space-y-5">
+                <input type="hidden" name="_token" value="" autocomplete="off"> <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
+    <label>Leave this empty <input type="text" name="website" value="" tabindex="-1" autocomplete="off"></label>
+</div>
+<input type="hidden" name="_hp_t" value="eyJpdiI6IkNkVXk2UGtKdDhuWDg4WU9RTjhCemc9PSIsInZhbHVlIjoiVFFXT0hoUlQxTTdHWXhzZ1VlUytUZz09IiwibWFjIjoiOTJjZDdhYWNjYjg3YTU1OTcxYTMzMmI0M2Q2NzllNmUyMWE4OTVkNTBlMjExZWNlYjE0MDJhZjc2NDc4MWMyNyIsInRhZyI6IiJ9">
+                <div>
+                    <label for="lm-email" class="pl-1 text-xs font-medium text-slate-500 md:pl-0 md:uppercase md:tracking-wider">Email</label>
+                    <input id="lm-email" name="email" type="email" value="" required  autocomplete="username" inputmode="email" placeholder="you@email.com" class="input mt-1 !rounded-md !border-slate-300 !bg-white !py-2.5 !text-base md:!rounded-xl md:!border-transparent md:!bg-slate-100 md:focus:!bg-white ">
+                </div>
+                <div>
+                    <label for="lm-pw" class="pl-1 text-xs font-medium text-slate-500 md:pl-0 md:uppercase md:tracking-wider">Password</label>
+                    <div class="relative">
+                        <input id="lm-pw" name="password" type="password" required autocomplete="current-password" class="input mt-1 !rounded-md !border-slate-300 !bg-white !py-2.5 !text-base md:!rounded-xl md:!border-transparent md:!bg-slate-100 md:focus:!bg-white !pr-12 ">
+                        <button type="button" id="lm-eye" aria-label="Show password" title="Show password" class="absolute bottom-0.5 right-1.5 rounded-full p-2 text-slate-400 hover:text-navy-800">
+                            <svg data-on="1" class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"/>
+  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+</svg><svg data-off="1" class="hidden size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88"/>
+</svg>                        </button>
+                    </div>
+                </div>
+                <label class="flex items-center gap-2 pl-1 text-sm text-slate-500 md:pl-0"><input type="checkbox" name="remember" class="size-4 rounded border-slate-300"> Keep me signed in</label>
+                <button id="lm-btn" class="flex w-full items-center justify-center gap-2 rounded-md bg-navy-950 px-6 py-3 text-base font-semibold text-white transition hover:bg-navy-800 disabled:opacity-60 md:rounded-xl md:bg-accent-500 md:py-3 md:text-navy-950 md:hover:bg-accent-400">Log in</button>
+            </form>
+
+            <p class="mt-auto pt-4 text-center text-sm text-slate-500 md:mt-6 md:pt-0 md:text-left md:text-xs md:text-slate-400"><span class="md:hidden">No account yet? <span class="font-semibold text-navy-800">Ask your coach.</span></span><span class="hidden md:inline">Accounts are created by your coach.</span></p>
+                    </div>
+    </div>
+</div>
+<script>
+(function () {
+    var p = 'lm', pw = document.getElementById(p + '-pw'), t = document.getElementById(p + '-eye'), f = document.getElementById(p + '-form'), b = document.getElementById(p + '-btn');
+    t.addEventListener('click', function () {
+        var s = pw.type === 'password'; pw.type = s ? 'text' : 'password';
+        this.setAttribute('aria-label', s ? 'Hide password' : 'Show password');
+        this.querySelector('[data-on]').classList.toggle('hidden', s); this.querySelector('[data-off]').classList.toggle('hidden', !s);
+    });
+    f.addEventListener('submit', function () { b.disabled = true; });
+    addEventListener('pageshow', function (e) { if (e.persisted) b.disabled = false; });
+})();
+</script>
+    </div>
+</dialog>
+<script>
+(function () {
+    var d = document.getElementById('login-modal'); if (!d || !d.showModal) return;
+    function open() { if (!d.open) d.showModal(); var e = document.getElementById('lm-email'); if (e) e.focus(); }
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href]');
+        if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        try { var u = new URL(a.href, location.href); if (u.origin === location.origin && u.pathname === '/login') { e.preventDefault(); open(); } } catch (x) {}
+    });
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    d.querySelector('[data-login-close]').addEventListener('click', function () { d.close(); });
+    })();
+</script>
+
+<div id="toasts" class="pointer-events-none fixed inset-x-0 bottom-4 z-[60] flex flex-col items-center gap-2 px-4 sm:inset-x-auto sm:right-4 sm:items-end"></div>
+
+<div id="confirm-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+    <div class="w-full max-w-xs rounded-md bg-white p-4 shadow-xl animate-[pop-in_.15s_ease-out]">
+        <div class="flex items-start gap-3">
+            <span id="cm-icon" class="flex size-8 shrink-0 items-center justify-center rounded"><svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/>
+</svg></span>
+            <div class="min-w-0">
+                <h2 id="cm-title" class="text-sm font-semibold text-navy-950">Are you sure?</h2>
+                <p id="cm-text" class="mt-0.5 text-[13px] text-slate-600"></p>
+            </div>
+        </div>
+        <div class="mt-4 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            <button type="button" id="cm-cancel" class="rounded px-3 py-2 text-[13px] font-semibold text-navy-800 hover:bg-slate-100">Cancel</button>
+            <button type="button" id="cm-ok" class="rounded px-3 py-2 text-[13px] font-semibold text-white">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var box = document.getElementById('toasts');
+    window.toast = function (msg, type) {
+        type = type || 'success';
+        var col = { success: 'bg-green-600', error: 'bg-red-600', info: 'bg-navy-800' }[type] || 'bg-navy-800';
+        var t = document.createElement('div');
+        t.className = 'pointer-events-auto flex w-full max-w-xs items-center gap-2.5 rounded-md bg-white px-3 py-2.5 text-[13px] text-slate-800 shadow-lg animate-[toast-in_.2s_ease-out]';
+        t.setAttribute('role', type === 'error' ? 'alert' : 'status');
+        t.innerHTML = '<span class="flex size-5 shrink-0 items-center justify-center rounded text-[11px] font-bold text-white ' + col + '"></span><p class="min-w-0 flex-1"></p><button type="button" class="-m-1 rounded p-1 text-slate-400 hover:text-slate-700" aria-label="Close">&#10005;</button>';
+        t.children[0].textContent = { success: '\u2713', error: '!', info: 'i' }[type] || 'i';
+        t.children[1].textContent = msg;
+        function rm() { t.style.transition = 'opacity .2s'; t.style.opacity = '0'; setTimeout(function () { t.remove(); }, 200); }
+        t.children[2].onclick = rm;
+        box.appendChild(t);
+        setTimeout(rm, type === 'error' ? 7000 : 4500);
+    };
+
+    var m = document.getElementById('confirm-modal'), ok = document.getElementById('cm-ok'),
+        cancel = document.getElementById('cm-cancel'), icon = document.getElementById('cm-icon'),
+        txt = document.getElementById('cm-text'), pending = null, back = null;
+    function open(text, go) {
+        var danger = /delete|remove|cancel|decline|reject/i.test(text);
+        txt.textContent = text;
+        ok.textContent = /delete/i.test(text) ? 'Delete' : /remove/i.test(text) ? 'Remove' : /log out/i.test(text) ? 'Log out' : 'Confirm';
+        ok.className = 'rounded px-3 py-2 text-[13px] font-semibold text-white ' + (danger ? 'bg-red-600 hover:bg-red-700' : 'bg-navy-800 hover:bg-navy-900');
+        icon.className = 'flex size-8 shrink-0 items-center justify-center rounded ' + (danger ? 'bg-red-100 text-red-600' : 'bg-slate-100 text-navy-800');
+        back = document.activeElement; pending = go;
+        m.classList.remove('hidden'); m.classList.add('flex'); ok.focus();
+    }
+    function close() { m.classList.add('hidden'); m.classList.remove('flex'); pending = null; if (back && back.focus) back.focus(); }
+    ok.addEventListener('click', function () { var g = pending; close(); if (g) g(); });
+    cancel.addEventListener('click', close);
+    m.addEventListener('click', function (e) { if (e.target === m) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.classList.contains('hidden')) close(); });
+
+    document.addEventListener('submit', function (e) {
+        var f = e.target;
+        if (!f.matches || !f.matches('form[data-confirm]') || f.dataset.confirmed) return;
+        e.preventDefault(); e.stopImmediatePropagation();
+        var sub = e.submitter;
+        open(f.dataset.confirm, function () { f.dataset.confirmed = '1'; if (f.requestSubmit) f.requestSubmit(sub && sub.form === f ? sub : undefined); else f.submit(); });
+    }, true);
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[data-confirm]');
+        if (!a) return;
+        e.preventDefault();
+        open(a.dataset.confirm, function () { location.href = a.href; });
+    }, true);
+
+    document.addEventListener('DOMContentLoaded', function () {
+                    });
+})();
+</script>
+<script>
+(function () {
+  function note() {
+    var t = document.getElementById('pm-demo-toast');
+    if (!t) {
+      t = document.createElement('div'); t.id = 'pm-demo-toast'; t.setAttribute('role', 'status');
+      t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10000;background:#001028;color:#fff;font:500 14px/1.4 Inter,system-ui,sans-serif;padding:10px 16px;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.3);max-width:90vw;text-align:center';
+      document.body.appendChild(t);
+    }
+    t.textContent = 'This is a preview. Booking, logins and messages work in the full app.';
+    t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(function () { t.style.display = 'none'; }, 3200);
+  }
+  document.addEventListener('submit', function (e) { e.preventDefault(); e.stopImmediatePropagation(); note(); }, true);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-demo-off]');
+    if (a) { e.preventDefault(); e.stopImmediatePropagation(); note(); }
+  }, true);
+})();
+</script>
+</body>
+</html>
