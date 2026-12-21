@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.kenceapp.kence",
+      "sha256_cert_fingerprints": [
+        "49:44:6F:43:D9:08:DA:1E:74:7D:2E:A9:41:C0:7A:42:0D:10:A1:17:BF:0C:80:F0:B3:31:D0:F7:2F:76:61:01"
+      ]
+    }
+  }
+]
